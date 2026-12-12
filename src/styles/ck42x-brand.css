@@ -1,0 +1,48 @@
+/* CK42X / BZZ brand layer. Kept separate from upstream CSS so `git merge upstream/main`
+   stays clean. Selectors outrank main.css's :root and [data-theme="light"] blocks. */
+:root:not([data-theme="light"]) {
+  --bzz-gold: #FFB300;
+  --bzz-amber: #FF8F00;
+  --bg: #080809;
+  --bg-secondary: #0e0d0b;
+  --surface: #12110e;
+  --surface-hover: #1c1a14;
+  --surface-active: #241d0c;
+  --border: #2a2519;
+  --border-strong: #4a3d1e;
+  --border-subtle: #18150e;
+  --text: #f3ead7;
+  --text-secondary: #d8ccb2;
+  --text-dim: #9a8f78;
+  --accent: #FFB300;
+  --overlay-subtle: rgba(255, 179, 0, 0.03);
+  --overlay-light: rgba(255, 179, 0, 0.05);
+  --overlay-medium: rgba(255, 179, 0, 0.1);
+  --scrollbar-thumb: #3a3020;
+  --scrollbar-thumb-hover: #6b5320;
+  --input-bg: #15130e;
+  --panel-bg: #12110e;
+  --panel-border: #2a2519;
+  --map-bg: #070604;
+  --map-grid: #2a1f08;
+  --map-country: #15110a;
+  --map-stroke: #6b4a0a;
+}
+html[data-theme="light"]:root {
+  --bzz-gold: #B26A00;
+  --bzz-amber: #8A4F00;
+  --accent: #8A4F00;
+  --bg: #fbf7ee;
+  --bg-secondary: #f4eddc;
+}
+
+.bzz-brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+.bzz-brand img { width: 22px; height: 22px; filter: drop-shadow(0 0 6px rgba(255, 179, 0, 0.35)); }
+.logo.bzz-wordmark {
+  color: var(--bzz-gold);
+  letter-spacing: 0.18em;
+  font-weight: 800;
+}
+.logo.bzz-wordmark b { color: var(--text); font-weight: 800; }
+.logo-mobile.bzz-wordmark { color: var(--bzz-gold); }
+::selection { background: rgba(255, 179, 0, 0.35); }
