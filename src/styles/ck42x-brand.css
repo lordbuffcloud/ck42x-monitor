@@ -46,3 +46,6 @@ html[data-theme="light"]:root {
 .logo.bzz-wordmark b { color: var(--text); font-weight: 800; }
 .logo-mobile.bzz-wordmark { color: var(--bzz-gold); }
 ::selection { background: rgba(255, 179, 0, 0.35); }
+
+/* Upstream Pro banner is not offered on this fork. */
+.pro-banner { display: none !important; }

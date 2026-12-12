@@ -209,6 +209,7 @@ import { startAccountAuthHandoff } from '@/app/account-auth-handoff';
 import { TierPreferenceHandoff } from '@/app/tier-preference-handoff';
 import { initialRegionFromCache, resolveUserRegion, resolvePreciseUserCoordinates, type PreciseCoordinates } from '@/utils/user-location';
 import { showProBanner } from '@/components/ProBanner';
+import { CK42X_FORK } from '@/brand/ck42x';
 import type { BreakingAlert } from '@/services/breaking-news-alerts';
 import { getAuthState, initAuthState, subscribeAuthState } from '@/services/auth-state';
 import { installSignUpResume } from '@/services/sign-up-resume';
@@ -3100,7 +3101,8 @@ export class App {
     this.eventHandlers.setupSearchControls();
     // Mount synchronously before first paint: lazy-loading the top banner shifts
     // #panelsGrid down +45px after paint on mobile (CLS > 0.01).
-    showProBanner(this.state.container);
+    // CK42X: upstream World Monitor Pro billing is not offered on this fork.
+    if (!CK42X_FORK) showProBanner(this.state.container);
     this.updateConnectivityUi();
     window.addEventListener('online', this.handleConnectivityChange);
     window.addEventListener('offline', this.handleConnectivityChange);
